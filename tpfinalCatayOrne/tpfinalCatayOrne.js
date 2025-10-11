@@ -1,19 +1,25 @@
 //variable global para saber en que patalla estoy
 let pantalla;
-let DEBUG = true;
 
 //array para cargar las fotos
 let imgFondo = [];
+let musicaFondo; // variable para el sonido
+let musicaActiva = true; // controlar si la música está activada o no
 
 function preload() {
   for (let i = 0; i < 12; i++) {
     imgFondo[i] = loadImage("data/PANTALLA_" + nf(i, 2) + ".jpg");
   }
+  musicaFondo = loadSound ("data/cancion.mp3");
 }
 
 function setup() {
   createCanvas(640, 480);
   pantalla = 0;
+   if (musicaActiva) {
+    musicaFondo.loop(); 
+   } 
+   
 }
 
 function draw() {
@@ -176,19 +182,20 @@ function draw() {
     mostrarBoton("Volver a empezar", width / 2 , 400, 250, 50);
  }
   
-  
-  
-  if (DEBUG) {
-    push();
-    fill(0, 255, 0);
-    textAlign(LEFT);
-    textSize(14);
-    text("pantalla:" + pantalla, 20, 20);
-    pop();
-  }
+
 }
 
 function mousePressed() {
+  
+ if (pantalla === 0 && colisionRectangular(70, 40, 100, 40)) {
+  musicaActiva = !musicaActiva; // alterna el estado
+  if (musicaActiva) {
+    if (musicaFondo && !musicaFondo.isPlaying()) musicaFondo.loop();
+  } else {
+    if (musicaFondo) musicaFondo.stop();
+  }
+}
+  
   if (pantalla === 0) {
     if (colisionRectangular(width - 150, height - 50, 200, 50)) pantalla = 1;
 
@@ -267,4 +274,7 @@ function mostrarPantallaInicio() {
   pop();
 
   mostrarBoton("Toca para comenzar", width - 150, height - 50, 200, 50);
+// Botón de música arriba a la izquierda
+ mostrarBoton(musicaActiva ? "🔊 ON" : "🔇 OFF",70, 40, 40, 40);   
+
 }
