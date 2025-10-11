@@ -23,6 +23,9 @@ function setup() {
 }
 
 function draw() {
+  let margen = 60;
+  let anchoCaja = width - margen * 2;
+  
   background(255, 0, 0);
 
   if (pantalla === 0) {
@@ -121,12 +124,14 @@ function draw() {
 
   } else if (pantalla == 7) {
     image(imgFondo[7], 0, 0, width, height);
+    
+   
 
  push();
     fill(255);
     textAlign(CENTER, CENTER);
     textSize(26);
-    text("Los cazadores vuelven con refuerzos. Artemisa debe elegir", width / 2, 60);
+    text("Los cazadores vuelven con refuerzos. Artemisa debe elegir", margen, 50, anchoCaja, 100 );
     pop();
     
     mostrarBoton("Dialogar", width / 2 - 150, 400, 250, 50);
@@ -138,7 +143,7 @@ function draw() {
     fill(255);
     textAlign(CENTER, CENTER);
     textSize(26);
-    text("Te conviertes en una guardiana del bosque respetada", width / 2, 60);
+    text("Te conviertes en una guardiana del bosque respetada", margen, 50, anchoCaja, 100);
     pop();
     
    mostrarBoton("Volver a empezar", width / 2 - 150, 400, 250, 50);
@@ -164,7 +169,7 @@ function draw() {
     fill(255);
     textAlign(CENTER, CENTER);
     textSize(26);
-    text("Los mortales te temen pero Dionisio se enfurece por la violencia", width / 2, 60);
+    text("Los mortales te temen pero Dionisio se enfurece por la violencia", margen, 50, anchoCaja, 100);
     pop();
     
    mostrarBoton("Dialogar", width / 2 - 150, 400, 250, 50);
@@ -176,7 +181,7 @@ function draw() {
     fill(255);
     textAlign(CENTER, CENTER);
     textSize(26);
-    text("Comision 3. Profesor David Bedoian. Integrantes: Catalina Hansen y Ornella Nassano ", width / 2, 60);
+text("Comision 3. Profesor David Bedoian. Integrantes: Catalina Hansen y Ornella Nassano ", margen, 50, anchoCaja, 100);
     pop();
     
     mostrarBoton("Volver a empezar", width / 2 , 400, 250, 50);
